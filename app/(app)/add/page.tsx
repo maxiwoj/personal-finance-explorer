@@ -5,11 +5,13 @@ import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { TransactionForm } from '@/components/transaction-form'
-import { RecentTransactionsWidget } from '@/components/recent-transactions-widget'
+import { RecentTransactionsCarousel } from '@/components/recent-transactions-carousel'
+import { TransactionDetailModal } from '@/components/transaction-detail-modal'
 import { useOnline, useOutboxEntries } from '@/hooks/use-outbox-sync'
+import { useRecentTransactions, useTransactionsWithOutbox } from '@/hooks/use-transactions'
 import { getCategoryColor } from '@/lib/colors'
 import { isStalled } from '@/lib/outbox-view'
-import type { TransactionInput } from '@/lib/types'
+import type { Transaction, TransactionInput } from '@/lib/types'
 import { CheckCircle2 } from 'lucide-react'
 
 export default function AddTransactionPage() {
@@ -17,12 +19,23 @@ export default function AddTransactionPage() {
   const [outboxId, setOutboxId] = useState<string | null>(null)
   const entries = useOutboxEntries()
   const online = useOnline()
+  // The latest transactions, the ones not yet synced included, so the one just saved shows up at once
+  const { data, dataUpdatedAt } = useRecentTransactions()
+  const transactions = useTransactionsWithOutbox(data, dataUpdatedAt)
+  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null)
   // Still on this device: offline, or the sync failed so far
   const queued = entries.find((entry) => entry.id === outboxId)
   const title = queued?.status === 'failed' ? 'Saved – not synced' : queued && isStalled(queued, online) ? 'Saved – will sync when online' : 'Transaction added'
 
   return (
-    <div className="max-w-xl mx-auto space-y-4">
+    <div className="max-w-xl mx-auto space-y-3">
+      <RecentTransactionsCarousel
+        transactions={transactions ?? []}
+        limit={5}
+        compact
+        viewAllHref="/transactions"
+        onTransactionClick={setSelectedTransaction}
+      />
       <Card>
         {saved ? (
           <CardContent className="py-10 flex flex-col items-center text-center gap-4">
@@ -62,7 +75,11 @@ export default function AddTransactionPage() {
           </>
         )}
       </Card>
-      <RecentTransactionsWidget />
+      <TransactionDetailModal
+        transaction={selectedTransaction}
+        open={selectedTransaction !== null}
+        onClose={() => setSelectedTransaction(null)}
+      />
     </div>
   )
 }
