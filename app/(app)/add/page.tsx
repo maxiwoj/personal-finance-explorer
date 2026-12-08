@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { TransactionForm } from '@/components/transaction-form'
+import { RecentTransactionsWidget } from '@/components/recent-transactions-widget'
 import { useOnline, useOutboxEntries } from '@/hooks/use-outbox-sync'
 import { getCategoryColor } from '@/lib/colors'
 import { isStalled } from '@/lib/outbox-view'
@@ -21,7 +22,7 @@ export default function AddTransactionPage() {
   const title = queued?.status === 'failed' ? 'Saved – not synced' : queued && isStalled(queued, online) ? 'Saved – will sync when online' : 'Transaction added'
 
   return (
-    <div className="max-w-xl mx-auto">
+    <div className="max-w-xl mx-auto space-y-4">
       <Card>
         {saved ? (
           <CardContent className="py-10 flex flex-col items-center text-center gap-4">
@@ -61,6 +62,7 @@ export default function AddTransactionPage() {
           </>
         )}
       </Card>
+      <RecentTransactionsWidget />
     </div>
   )
 }
