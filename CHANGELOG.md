@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/maxiwoj/personal-finance-explorer/compare/v1.3.0...v1.4.0) (2026-12-09)
+
+
+### Features
+
+* recent transactions widget on the add transaction page ([f44fc74](https://github.com/maxiwoj/personal-finance-explorer/commit/f44fc74d3512006db0b27324d486a04a097b49f6))
+
 ## [1.3.0](https://github.com/maxiwoj/personal-finance-explorer/compare/v1.2.0...v1.3.0) (2026-12-08)
 
 
