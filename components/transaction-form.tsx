@@ -20,7 +20,9 @@ import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ExtendRatesDialog } from '@/components/extend-rates-dialog'
-import { AlertCircle, ChevronDown, ChevronUp, Plus } from 'lucide-react'
+import { AmountCalculator } from '@/components/amount-calculator'
+import { evaluateExpression, isExpression } from '@/lib/calculator'
+import { AlertCircle, Calculator, ChevronDown, ChevronUp, Plus } from 'lucide-react'
 
 interface TransactionFormProps {
   // Edits this transaction when set, otherwise adds a new one
@@ -83,7 +85,9 @@ function validate(fields: { what: string; category: string; amount: string; curr
   const currency = fields.currency.trim()
   const amountText = fields.amount.trim()
 
-  const amount = AMOUNT_PATTERN.test(amountText) ? parseMoney(amountText) : null
+  const amount = isExpression(amountText)
+    ? evaluateExpression(amountText)
+    : AMOUNT_PATTERN.test(amountText) ? parseMoney(amountText) : null
   if (amount === null) return 'Enter a valid amount, e.g. 12.50.'
   if (!what) return 'Enter what the transaction was for.'
   if (!category) return 'Pick a category.'
@@ -303,6 +307,7 @@ export function TransactionForm({ original, onSaved, onCancel }: TransactionForm
     notes: original?.notes ?? '',
   }))
   const [amount, setAmount] = useState(initial.amount)
+  const [showCalculator, setShowCalculator] = useState(false)
   const [what, setWhat] = useState(initial.what)
   const [category, setCategory] = useState(initial.category)
   const [currency, setCurrency] = useState<string | null>(initial.currency)
@@ -494,7 +499,19 @@ export function TransactionForm({ original, onSaved, onCancel }: TransactionForm
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="transaction-amount">Amount</Label>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="transaction-amount">Amount</Label>
+          <Button
+            type="button"
+            variant={showCalculator ? 'secondary' : 'ghost'}
+            size="icon-sm"
+            onClick={() => setShowCalculator(open => !open)}
+            aria-label={showCalculator ? 'Hide calculator' : 'Show calculator'}
+            aria-pressed={showCalculator}
+          >
+            <Calculator className="h-4 w-4" />
+          </Button>
+        </div>
         <Input
           id="transaction-amount"
           inputMode="decimal"
@@ -506,6 +523,7 @@ export function TransactionForm({ original, onSaved, onCancel }: TransactionForm
           autoFocus={!original}
           className="h-14 text-2xl font-semibold md:text-2xl"
         />
+        {showCalculator && <AmountCalculator value={amount} onChange={setAmount} />}
       </div>
 
       <div className="space-y-2">
