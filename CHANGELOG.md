@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.0](https://github.com/maxiwoj/personal-finance-explorer/compare/v1.2.0...v1.3.0) (2026-12-08)
+
+
+### Features
+
+* cleaner mobile views ([3ea3cf7](https://github.com/maxiwoj/personal-finance-explorer/commit/3ea3cf72f2072a7a86fbc11769805181cd042cd3))
+* cleaner mobile views ([#81](https://github.com/maxiwoj/personal-finance-explorer/issues/81)) ([85f68b6](https://github.com/maxiwoj/personal-finance-explorer/commit/85f68b6543098b82134cb7c8563c90414edc9b61))
+* compact summary cards on desktop dashboard ([e0f6b54](https://github.com/maxiwoj/personal-finance-explorer/commit/e0f6b546ee64f99d3c0f67de10cbe385db599e7f))
+* fit the category chart on the first mobile screen ([e25b443](https://github.com/maxiwoj/personal-finance-explorer/commit/e25b443c3123c648f87d220e0ba2ab06df41d182))
+
 ## [1.2.0](https://github.com/maxiwoj/personal-finance-explorer/compare/v1.1.0...v1.2.0) (2026-11-24)
 
 
