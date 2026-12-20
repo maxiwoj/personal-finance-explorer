@@ -85,9 +85,10 @@ function validate(fields: { what: string; category: string; amount: string; curr
   const currency = fields.currency.trim()
   const amountText = fields.amount.trim()
 
-  const amount = isExpression(amountText)
-    ? evaluateExpression(amountText)
-    : AMOUNT_PATTERN.test(amountText) ? parseMoney(amountText) : null
+  // Anything that is not a plain amount ("− 45", "10 - 2") goes through the calculator
+  const amount = !isExpression(amountText) && AMOUNT_PATTERN.test(amountText)
+    ? parseMoney(amountText)
+    : evaluateExpression(amountText)
   if (amount === null) return 'Enter a valid amount, e.g. 12.50.'
   if (!what) return 'Enter what the transaction was for.'
   if (!category) return 'Pick a category.'
@@ -523,7 +524,7 @@ export function TransactionForm({ original, onSaved, onCancel }: TransactionForm
           autoFocus={!original}
           className="h-14 text-2xl font-semibold md:text-2xl"
         />
-        {showCalculator && <AmountCalculator value={amount} onChange={setAmount} />}
+        {showCalculator && <AmountCalculator value={amount} onChange={setAmount} onDone={() => setShowCalculator(false)} />}
       </div>
 
       <div className="space-y-2">

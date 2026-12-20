@@ -15,6 +15,8 @@ describe('evaluateExpression', () => {
     assert.equal(evaluateExpression('12,50 + 1,25'), 13.75)
     assert.equal(evaluateExpression('1 234.50 − 234.50'), 1000)
     assert.equal(evaluateExpression('-5 + 10'), 5)
+    assert.equal(evaluateExpression('− 45'), -45)
+    assert.equal(evaluateExpression('10 × −2'), -20)
     assert.equal(evaluateExpression('42'), 42)
   })
 
