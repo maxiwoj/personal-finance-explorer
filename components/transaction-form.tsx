@@ -3,6 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { useCategories, useCategoryListActions, useCurrencies, useFetchRatesStart, useRecentTransactions, useRecurringActions, useSaveTransaction } from '@/hooks/use-transactions'
 import { useOnline } from '@/hooks/use-outbox-sync'
+import { useSheetConfig } from '@/hooks/use-sheet-config'
 import { useFinanceDataProvider } from '@/contexts/data-provider-context'
 import { canExtendRates, compareDates, formatDate, type RatesStart, type StartDate } from '@/lib/currencies'
 import { isoDate, nextAfterToday, occurrenceLink, RECURRING_UNITS, validateRecurringInput, type RecurringUnit } from '@/lib/recurring'
@@ -22,6 +23,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ExtendRatesDialog } from '@/components/extend-rates-dialog'
 import { AmountCalculator } from '@/components/amount-calculator'
 import { evaluateExpression, isExpression } from '@/lib/calculator'
+import { isCalculatorOpen } from '@/lib/sheet-config'
 import { AlertCircle, Calculator, ChevronDown, ChevronUp, Plus } from 'lucide-react'
 
 interface TransactionFormProps {
@@ -308,7 +310,10 @@ export function TransactionForm({ original, onSaved, onCancel }: TransactionForm
     notes: original?.notes ?? '',
   }))
   const [amount, setAmount] = useState(initial.amount)
-  const [showCalculator, setShowCalculator] = useState(false)
+  // The config tab can open the calculator on the add screen; once toggled here, the choice holds
+  const { data: sheetConfig } = useSheetConfig()
+  const [calculatorToggled, setShowCalculator] = useState<boolean | null>(null)
+  const showCalculator = calculatorToggled ?? (!original && isCalculatorOpen(sheetConfig))
   const [what, setWhat] = useState(initial.what)
   const [category, setCategory] = useState(initial.category)
   const [currency, setCurrency] = useState<string | null>(initial.currency)
@@ -506,7 +511,7 @@ export function TransactionForm({ original, onSaved, onCancel }: TransactionForm
             type="button"
             variant={showCalculator ? 'secondary' : 'ghost'}
             size="icon-sm"
-            onClick={() => setShowCalculator(open => !open)}
+            onClick={() => setShowCalculator(!showCalculator)}
             aria-label={showCalculator ? 'Hide calculator' : 'Show calculator'}
             aria-pressed={showCalculator}
           >

@@ -9,6 +9,8 @@ export const CONFIG_KEYS = {
   // Reserved for spreadsheet migrations: the layout version the sheet is known to have. A missing
   // value means unknown, never version 0, so older sheets keep being detected from their columns.
   SCHEMA_VERSION: 'schemaVersion',
+  // TRUE: the add screen opens with the amount calculator shown; it can still be hidden there
+  CALCULATOR_OPEN: 'calculatorOpen',
 } as const
 
 export type SheetConfig = Record<string, string>
@@ -39,6 +41,10 @@ export function isConfigTrue(value: string | undefined) {
 
 export function isTemplateSample(config: SheetConfig | null | undefined) {
   return isConfigTrue(config?.[CONFIG_KEYS.TEMPLATE_SAMPLE])
+}
+
+export function isCalculatorOpen(config: SheetConfig | null | undefined) {
+  return isConfigTrue(config?.[CONFIG_KEYS.CALCULATOR_OPEN])
 }
 
 export function isSampleId(id: string | undefined) {

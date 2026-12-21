@@ -10,6 +10,7 @@ One setting per row: the key in column A, the value in column B, an optional not
 |---|---|---|
 | `templateSample` | `TRUE` | The sheet still holds the template's sample data, so the app offers to clear it (see below). Removed when the data is cleared. |
 | `schemaVersion` | number | Reserved for spreadsheet migrations; not read yet. |
+| `calculatorOpen` | `TRUE` | The add screen opens with the amount calculator shown, instead of behind its button. The button still hides it. |
 
 `TRUE`, `yes` and `1` count as true (a checkbox works too); anything else is false.
 
