@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { isConfigTrue, NOT_SAMPLE_MESSAGE, parseConfigRows, planSampleDataClear, sampleDataRequests, type SampleDataRows } from '../lib/sheet-config.ts'
+import { isCalculatorOpen, isConfigTrue, NOT_SAMPLE_MESSAGE, parseConfigRows, planSampleDataClear, sampleDataRequests, type SampleDataRows } from '../lib/sheet-config.ts'
 
 const EXPENSES_HEADER = ['Timestamp', 'What', 'Category', 'Amount', 'Currency', 'AmountPLN', 'MonthYear', 'TransactionID', 'Notes', 'ReturnOf', 'Recurring']
 const expense = (id: string, returnOf = '', link = '') => ['15/03/2025 10:30:00', 'Coffee', 'food', '12', 'PLN', '12', '3_2025', id, '', returnOf, link]
@@ -107,5 +107,14 @@ describe('sampleDataRequests', () => {
       { appendDimension: { sheetId: 10, dimension: 'ROWS', length: 1 } },
       { deleteDimension: { range: { sheetId: 10, dimension: 'ROWS', startIndex: 1, endIndex: 3 } } },
     ])
+  })
+})
+
+describe('isCalculatorOpen', () => {
+  it('is off unless the config says so', () => {
+    assert.equal(isCalculatorOpen(undefined), false)
+    assert.equal(isCalculatorOpen({}), false)
+    assert.equal(isCalculatorOpen({ calculatorOpen: 'FALSE' }), false)
+    assert.equal(isCalculatorOpen({ calculatorOpen: 'TRUE' }), true)
   })
 })
