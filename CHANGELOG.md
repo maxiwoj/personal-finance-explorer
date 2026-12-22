@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/maxiwoj/personal-finance-explorer/compare/v1.4.0...v1.5.0) (2026-12-22)
+
+
+### Features
+
+* calculatorOpen config key opens the calculator on the add screen ([4430c67](https://github.com/maxiwoj/personal-finance-explorer/commit/4430c6768578a2077f6e9077f06b95b2656b569b))
+
+
+### Bug Fixes
+
+* calculator sign key and close on = ([21ad5e3](https://github.com/maxiwoj/personal-finance-explorer/commit/21ad5e35aa756e21fcac6c4711c6199464086bda))
+
 ## [1.4.0](https://github.com/maxiwoj/personal-finance-explorer/compare/v1.3.0...v1.4.0) (2026-12-09)
 
 
